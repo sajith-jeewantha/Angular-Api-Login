@@ -32,6 +32,9 @@ export class Login {
           debugger
           if (response.result) {
             // alert('Login Successful');
+
+            localStorage.setItem('Token',response.data.token)
+
             this.router.navigateByUrl('/dashboard');
           } else {
             alert('Login Failed - ' + response.message);
