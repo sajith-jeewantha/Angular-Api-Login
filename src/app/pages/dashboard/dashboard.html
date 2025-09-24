@@ -1,3 +1,26 @@
-dashboard
-
-{{userList| json}}
+<div class="m-4 p-1">
+    <h1 class="text-2xl font-bold">Dashboard</h1>
+</div>
+<div class="row">
+    @if (userData.isLoading()) {
+    <div class="bg-red-400 text-center">
+        <h1 class="text-black text-2xl">Loading...</h1>
+    </div>
+    }
+    @else {
+    @if (userData.hasValue()) {
+    <div class="bg-green-100 p-4 rounded">
+        <ul class="list-disc pl-5">
+            @for (item of userData.value().data; track $index) {
+            <li class="text-gray-800">{{ item | json}}</li>
+            }
+        </ul>
+    </div>
+    }
+    @else {
+    <div class="bg-yellow-100 text-black p-2">
+        <p>No data found.</p>
+    </div>
+    }
+    }
+</div>

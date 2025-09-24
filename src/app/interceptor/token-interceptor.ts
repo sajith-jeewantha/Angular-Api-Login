@@ -1,7 +1,6 @@
 import { HttpInterceptorFn } from '@angular/common/http';
 
 export const tokenInterceptor: HttpInterceptorFn = (req, next) => {
-debugger
   const token = localStorage.getItem("Token");
 
   const newReq = req.clone({

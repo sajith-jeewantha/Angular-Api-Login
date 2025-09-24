@@ -1,6 +1,5 @@
 import { JsonPipe } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
-import { Component, inject } from '@angular/core';
+import { Component, inject, resource } from '@angular/core';
 
 @Component({
   selector: 'app-dashboard',
@@ -10,25 +9,27 @@ import { Component, inject } from '@angular/core';
 })
 export class Dashboard {
 
-  http = inject(HttpClient)
-
   constructor() {
-    this.getUsers();
   }
 
-  userList: any[] =[];
-
-  getUsers() {
-    this.http.get('https://freeapi.miniprojectideas.com/api/User/GetAllUsers').subscribe({
-      next: (response:any) => {
-        debugger
-        console.log(response)
-        this.userList = response.data
-      },
-      error: (error) => {
-        debugger
-        console.log(error.error)
-      }
-    })
-  }
+  userData = resource({
+    loader: () => {
+      return fetch('https://freeapi.miniprojectideas.com/api/User/GetAllUsers', {
+        headers: {
+          'Authorization': `Bearer ${localStorage.getItem('Token')}`,
+          'Content-Type': 'application/json'
+        }
+      })
+        .then(res => res.json())
+        .then(data => {
+          // console.log(data);
+          return data;
+        })
+        .catch(err => {
+          // console.error("Error fetching user data:", err);
+          throw err;
+        });
+    }
+  })
+  
 }
